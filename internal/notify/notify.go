@@ -60,7 +60,9 @@ func (n *RecordingNotifier) Notify(_ context.Context, event Event) error {
 func (n *RecordingNotifier) Events() []Event {
 	n.mu.Lock()
 	defer n.mu.Unlock()
-	return n.events
+	out := make([]Event, len(n.events))
+	copy(out, n.events)
+	return out
 }
 
 // Reset clears the recorded events.
